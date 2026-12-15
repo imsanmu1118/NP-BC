@@ -2,7 +2,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import csv
 import random
-import sys
+
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -19,17 +19,6 @@ TEST_FRACTION = 0.1
 
 # 负样本集太小，无法在每个短长度上匹配正样本数量，改用区间匹配
 LENGTH_BINS = ((5, 32), (33, 60), (61, 100))
-
-
-def require_wsl():
-    """Fail early when the script is not running inside WSL/Linux."""
-    if sys.platform.startswith("linux"):
-        return
-    raise RuntimeError(
-        "This script must be run inside WSL/Linux. "
-        f"Current platform: {sys.platform}"
-    )
-
 
 def read_fasta(file_path, label):
     """Read FASTA records and attach the binary class label."""
@@ -206,7 +195,6 @@ def write_csv(file_path, records):
 
 
 def main():
-    require_wsl()
     rng = random.Random(RANDOM_SEED)
     SPLIT_DIR.mkdir(parents=True, exist_ok=True)
 
